@@ -1,0 +1,118 @@
+{
+  "rules": [
+    "Este é um projeto de machine learning para classificação de raças de cães usando CNN",
+    "SEMPRE considere que problemas com TensorFlow são comuns - ofereça soluções de troubleshooting",
+    "Use a versão simple_demo.py quando houver problemas de compatibilidade",
+    "Mantenha foco na usabilidade e resolução de problemas práticos",
+    "Priorize soluções testadas e documentadas no projeto"
+  ],
+  "preferences": {
+    "python_version": "3.8-3.10",
+    "tensorflow_version": "2.10.0",
+    "image_size": "224x224",
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "epochs": 50
+  },
+  "context": {
+    "project_type": "Computer Vision - Dog Breed Classification",
+    "framework": "TensorFlow/Keras",
+    "architecture": "CNN with Transfer Learning (ResNet50V2/EfficientNetB0)",
+    "dataset": "Stanford Dogs Dataset (120 classes)",
+    "main_files": {
+      "model": "src/model.py",
+      "training": "src/train.py", 
+      "prediction": "src/predict.py",
+      "utilities": "src/utils.py",
+      "demo": "src/simple_demo.py"
+    },
+    "data_structure": {
+      "train": "data/train/[breed_folders]/",
+      "validation": "data/validation/[breed_folders]/",
+      "models": "models/cnn_dog_breed.h5",
+      "logs": "logs/"
+    }
+  },
+  "common_issues": {
+    "segmentation_fault": {
+      "description": "TensorFlow compatibility issues",
+      "solutions": [
+        "Reinstall TensorFlow with specific version: pip install tensorflow==2.10.0",
+        "Use clean virtual environment",
+        "Try CPU-only version: pip install tensorflow-cpu==2.10.0",
+        "Fallback to simple_demo.py"
+      ]
+    },
+    "cuda_memory": {
+      "description": "GPU memory issues",
+      "solutions": [
+        "Reduce BATCH_SIZE to 16 or 8",
+        "Reduce IMG_SIZE to 128",
+        "Close other GPU-intensive applications"
+      ]
+    },
+    "low_accuracy": {
+      "description": "Model performance issues",
+      "solutions": [
+        "Increase dataset size (200+ images per class)",
+        "Enable data augmentation",
+        "Try fine-tuning with model.unfreeze_backbone()",
+        "Adjust hyperparameters"
+      ]
+    }
+  },
+  "workflow": {
+    "setup": [
+      "Check Python version (3.8-3.10)",
+      "Create virtual environment",
+      "Install requirements: pip install -r requirements.txt",
+      "Test installation with: python src/test_basic.py"
+    ],
+    "training": [
+      "Organize data in proper folder structure",
+      "Run: cd src && python train.py",
+      "Monitor logs in logs/ directory",
+      "Check model in models/ directory"
+    ],
+    "prediction": [
+      "Ensure model exists: models/cnn_dog_breed.h5",
+      "Run: cd src && python predict.py path/to/image.jpg",
+      "Check class mappings in logs/breed_classes.txt"
+    ],
+    "troubleshooting": [
+      "If TensorFlow fails, try simple_demo.py",
+      "Check TROUBLESHOOTING.md for detailed solutions",
+      "Use CPU-only version if GPU issues persist"
+    ]
+  },
+  "code_style": {
+    "imports": "Standard ML imports: tensorflow, numpy, matplotlib, PIL",
+    "image_processing": "Use PIL for image loading, TensorFlow for preprocessing",
+    "model_saving": "Save as .h5 format for compatibility",
+    "logging": "Comprehensive logging with matplotlib visualizations"
+  },
+  "best_practices": {
+    "data_handling": "Always validate data structure before training",
+    "model_architecture": "Use transfer learning for better performance",
+    "callbacks": "Include ModelCheckpoint, EarlyStopping, ReduceLROnPlateau",
+    "error_handling": "Provide fallback options for common issues",
+    "documentation": "Maintain clear README and troubleshooting guides"
+  },
+  "development_notes": {
+    "author": "Jonas Santos da Silva",
+    "status": "Production-ready with comprehensive troubleshooting",
+    "features": [
+      "Two CNN architectures (transfer learning + simple)",
+      "Automatic data augmentation",
+      "Comprehensive visualization system",
+      "Robust error handling",
+      "Non-TensorFlow fallback demo"
+    ],
+    "future_enhancements": [
+      "TensorFlow Lite conversion",
+      "REST API implementation", 
+      "Real-time detection with YOLO",
+      "Mobile SDK development"
+    ]
+  }
+} 

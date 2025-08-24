@@ -1,0 +1,156 @@
+{
+  "training_config": {
+    "model_type": "auto",
+    "batch_size": 32,
+    "img_size": 224,
+    "epochs": 30,
+    "learning_rate": 0.001,
+    "expected_accuracy": 88.0,
+    "min_images_per_class": 10,
+    "max_images_per_class": 150,
+    "use_data_augmentation": true,
+    "early_stopping_patience": 5,
+    "reduce_lr_patience": 3,
+    "model_save_path": "../models/cnn_dog_breed.h5",
+    "logs_dir": "../logs",
+    "description": "Equil\u00edbrio entre velocidade e acur\u00e1cia"
+  },
+  "scenarios": {
+    "mvp_test": {
+      "description": "MVP m\u00ednimo para desenvolvimento",
+      "model_type": "DogBreedCNN",
+      "batch_size": 32,
+      "img_size": 128,
+      "epochs": 5,
+      "expected_accuracy": 90.0,
+      "min_images_per_class": 2,
+      "max_images_per_class": 5
+    },
+    "fast_test": {
+      "description": "Teste r\u00e1pido para desenvolvimento",
+      "model_type": "SimpleDogBreedCNN",
+      "batch_size": 16,
+      "img_size": 128,
+      "epochs": 20,
+      "expected_accuracy": 75.0,
+      "min_images_per_class": 5,
+      "max_images_per_class": 50
+    },
+    "balanced": {
+      "description": "Equil\u00edbrio entre velocidade e acur\u00e1cia",
+      "model_type": "auto",
+      "batch_size": 32,
+      "img_size": 224,
+      "epochs": 30,
+      "expected_accuracy": 88.0,
+      "min_images_per_class": 10,
+      "max_images_per_class": 150,
+      "learning_rate": 0.01,
+      "early_stopping_patience": 10,
+      "reduce_lr_patience": 5,
+      "min_delta": 0.001,
+      "dropout_rate": 0.3,
+      "batch_normalization": true,
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "metrics": [
+        "accuracy",
+        "top_5_accuracy"
+      ],
+      "model_save_path": "../models/cnn_dog_breed_balanced_optimized.keras",
+      "logs_dir": "../logs"
+    },
+    "high_accuracy": {
+      "description": "M\u00e1xima acur\u00e1cia (mais tempo)",
+      "model_type": "DogBreedCNN",
+      "batch_size": 32,
+      "img_size": 224,
+      "epochs": 50,
+      "expected_accuracy": 92.0,
+      "min_images_per_class": 15,
+      "max_images_per_class": 200
+    },
+    "production": {
+      "description": "Configura\u00e7\u00e3o para produ\u00e7\u00e3o",
+      "model_type": "DogBreedCNN",
+      "batch_size": 64,
+      "img_size": 224,
+      "epochs": 100,
+      "expected_accuracy": 95.0,
+      "min_images_per_class": 20,
+      "max_images_per_class": 300
+    },
+    "yolo_optimized": {
+      "model_type": "auto",
+      "batch_size": 32,
+      "img_size": 224,
+      "epochs": 30,
+      "learning_rate": 0.01,
+      "expected_accuracy": 95.0,
+      "min_images_per_class": 10,
+      "max_images_per_class": 200,
+      "use_data_augmentation": true,
+      "early_stopping_patience": 10,
+      "reduce_lr_patience": 5,
+      "min_delta": 0.001,
+      "dropout_rate": 0.3,
+      "batch_normalization": true,
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "metrics": [
+        "accuracy",
+        "top_5_accuracy"
+      ],
+      "model_save_path": "../models/cnn_dog_breed_yolo_optimized.keras",
+      "logs_dir": "../logs",
+      "description": "Configura\u00e7\u00e3o otimizada baseada no YOLO - alta acur\u00e1cia"
+    },
+    "m4_optimized": {
+      "description": "Configura\u00e7\u00e3o otimizada para Apple M4 com MPS",
+      "model_type": "auto",
+      "batch_size": 64,
+      "img_size": 224,
+      "epochs": 50,
+      "learning_rate": 0.01,
+      "expected_accuracy": 95.0,
+      "min_images_per_class": 15,
+      "max_images_per_class": 250,
+      "use_data_augmentation": true,
+      "early_stopping_patience": 15,
+      "reduce_lr_patience": 8,
+      "min_delta": 0.001,
+      "dropout_rate": 0.3,
+      "batch_normalization": true,
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "metrics": [
+        "accuracy",
+        "top_5_accuracy"
+      ],
+      "model_save_path": "../models/cnn_dog_breed_m4_optimized.keras",
+      "logs_dir": "../logs",
+      "mixed_precision": true,
+      "xla_optimization": true,
+      "jit_compilation": true
+    }
+  },
+  "data_paths": {
+    "train_dir": "../data/train",
+    "validation_dir": "../data/validation"
+  },
+  "hardware": {
+    "use_gpu": true,
+    "memory_limit": "auto",
+    "num_workers": 8,
+    "use_mps": true,
+    "batch_size_multiplier": 2,
+    "mixed_precision": true,
+    "xla_optimization": true,
+    "jit_compilation": true,
+    "memory_growth": true,
+    "parallel_processing": true,
+    "neural_engine": true,
+    "metal_performance_shaders": true,
+    "optimization_level": "maximum"
+  }
+}

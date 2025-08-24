@@ -1,0 +1,122 @@
+# MVP - Classificador de Raças de Cães com CNN
+
+## Visão Geral do Projeto
+- **Nome**: IA-dog_breed_cnn
+- **Objetivo**: Classificador automático de raças de cães usando Redes Neurais Convolucionais (CNN)
+- **Tecnologia Principal**: TensorFlow/Keras com Python
+- **Dataset**: Stanford Dogs Dataset (120 classes de raças)
+- **Autor**: Jonas Santos da Silva (CEO | Desenvolvedor | Pesquisador em IA)
+
+## Arquitetura Técnica
+
+### Modelos Implementados
+1. **DogBreedCNN** (Transfer Learning)
+   - Backbone: ResNet50V2 ou EfficientNetB0
+   - Camadas: GlobalAveragePooling → Dense(512) → BatchNorm → Dense(256) → Output
+   - Dropout: 0.5 para regularização
+   - Pré-processamento automático baseado no backbone
+
+2. **SimpleDogBreedCNN** (CNN Simples)
+   - 4 blocos convolucionais: Conv2D → MaxPooling → BatchNorm
+   - Camadas densas: 512 → 256 → num_classes
+   - Ideal para dispositivos com recursos limitados
+
+### Estrutura de Arquivos
+```
+src/
+├── model.py          # Definições das arquiteturas CNN
+├── train.py          # Script principal de treinamento
+├── predict.py        # Sistema de predição/inferência
+├── utils.py          # Funções auxiliares (data augmentation, plotting)
+├── simple_demo.py    # Versão de demonstração sem TensorFlow
+└── train_tf_compatible.py # Versão com melhor compatibilidade
+
+data/
+├── train/            # 120 pastas de raças (150-250 imagens cada)
+└── validation/       # Dados de validação (estrutura similar)
+
+models/               # Modelos treinados (.h5)
+logs/                 # Gráficos, métricas e visualizações
+```
+
+## Características Técnicas
+
+### Configurações Padrão
+- **Tamanho de imagem**: 224x224 pixels
+- **Batch size**: 32
+- **Épocas**: 50 (com early stopping)
+- **Otimizador**: Adam (lr=0.001)
+- **Loss**: Categorical Crossentropy
+- **Callbacks**: ModelCheckpoint, EarlyStopping, ReduceLROnPlateau
+
+### Data Augmentation
+- Rotação: ±20°
+- Translação: ±20%
+- Zoom: ±20%
+- Flip horizontal
+- Shear: ±20%
+
+### Funcionalidades Implementadas
+1. **Treinamento Automático**: Sistema completo com callbacks e monitoramento
+2. **Predição Individual**: Análise de imagens únicas com top-K predições
+3. **Visualização**: Gráficos de treinamento, matriz de confusão, predições
+4. **Análise de Dataset**: Estatísticas e distribuição das classes
+5. **Sistema de Backup**: Versão simplificada para problemas de compatibilidade
+
+## Problemas Conhecidos e Soluções
+
+### Segmentation Fault (TensorFlow)
+- **Causa**: Incompatibilidades de versão ou conflitos de dependências
+- **Soluções**:
+  1. Reinstalar TensorFlow versão específica (2.10.0)
+  2. Usar ambiente virtual limpo
+  3. Versão CPU-only do TensorFlow
+  4. Usar simple_demo.py como alternativa
+
+### Dependências
+```
+tensorflow>=2.10.0
+numpy>=1.21.0
+matplotlib>=3.5.0
+Pillow>=9.0.0
+```
+
+## Uso Prático
+
+### Treinamento
+```bash
+cd src
+python train.py
+```
+
+### Predição
+```bash
+cd src
+python predict.py path/to/image.jpg
+```
+
+### Demonstração Simplificada
+```bash
+cd src
+python simple_demo.py
+```
+
+## Resultados Esperados
+- **Acurácia > 90%**: Excelente (com transfer learning)
+- **Acurácia 80-90%**: Bom
+- **Acurácia 70-80%**: Aceitável
+- **Acurácia < 70%**: Necessita ajustes
+
+## Próximos Passos Planejados
+1. Conversão para TensorFlow Lite (dispositivos móveis)
+2. API REST para interface web
+3. Detecção em tempo real com YOLO
+4. Sistema de recomendações por raça
+5. SDK para aplicações móveis
+
+## Observações Importantes
+- Projeto completamente funcional e testado
+- Sistema modular com boa separação de responsabilidades
+- Documentação completa em README.md e TROUBLESHOOTING.md
+- Preparado para produção com sistema de fallback
+- Foco em usabilidade e resolução de problemas comuns 
